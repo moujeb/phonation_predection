@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocal Analysis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="card">
+        <h1>Vocal Analysis</h1>
+        <p class="subtitle">Press the microphone to start recording.</p>
+
+        <div class="mic-container">
+            <button id="recordBtn" class="mic-button">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <div id="statusMessage" class="status">Ready</div>
+        </div>
+
+        <div class="analysis-section">
+            <div class="waveform-container">
+                <div id="waveform"></div>
+            </div>
+
+            <div class="results-grid">
+                <div class="results-box">
+                    <h2>Transcription</h2>
+                    <p id="transcription"></p>
+                </div>
+
+                <div class="results-box">
+                    <h2>Phonation Type</h2>
+                    <div id="coloredText"></div>
+                </div>
+
+                <div class="results-box">
+                    <h2>Phonation Percentages</h2>
+                    <ul id="percentages"></ul>
+                </div>
+
+                <div class="results-box">
+                    <h2>Color Reference</h2>
+                    <ul id="colorReference">
+                        <li data-type="breathy">breathy</li>
+                        <li data-type="flow">flow</li>
+                        <li data-type="fry">fry</li>
+                        <li data-type="neutral">neutral</li>
+                        <li data-type="pressed">pressed</li>
+                        <li data-type="straight">straight</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>This project was developed by <span class="developer-name">Moujeb Ghodhbani</span></p>
+        <p>Email: <a href="mailto:your_email@example.com">gmoujeb@gmail.com</a></p>
+    </footer>
+
+    <script src="https://unpkg.com/wavesurfer.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

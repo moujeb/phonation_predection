@@ -1,0 +1,210 @@
+:root {
+    --color-breathy: #6a1b9a; /* Deep purple */
+    --color-flow: #2e7d32;    /* Dark green */
+    --color-fry: #b71c1c;     /* Deep red */
+    --color-neutral: #546e7a; /* Dark gray-blue */
+    --color-pressed: #ff6f00;   /* Vibrant orange */
+    --color-straight: #0d47a1; /* Dark blue */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 90%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.mic-container {
+    margin: 30px 0;
+}
+
+.mic-button {
+    background-color: var(--color-straight);
+    border: none;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    transition: background-color 0.4s ease, transform 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.mic-button i {
+    color: #fff;
+    font-size: 40px;
+}
+
+.mic-button:hover {
+    transform: translateY(-3px);
+}
+
+.mic-button.recording {
+    background-color: var(--color-fry);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.analysis-section {
+    margin-top: 40px;
+}
+
+.waveform-container {
+    background-color: #f0f4f7;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+#waveform {
+    width: 100%;
+    height: 120px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.results-box {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+h2 {
+    font-size: 1.3em;
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#transcription, #coloredText, #percentages {
+    font-size: 1em;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#percentages li {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#colorReference {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#colorReference li {
+    font-weight: normal;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+#colorReference li::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+#colorReference li[data-type="breathy"]::before { background-color: var(--color-breathy); }
+#colorReference li[data-type="flow"]::before { background-color: var(--color-flow); }
+#colorReference li[data-type="fry"]::before { background-color: var(--color-fry); }
+#colorReference li[data-type="neutral"]::before { background-color: var(--color-neutral); }
+#colorReference li[data-type="pressed"]::before { background-color: var(--color-pressed); }
+#colorReference li[data-type="straight"]::before { background-color: var(--color-straight); }
+
+/* Color classes for text elements */
+.breathy { color: var(--color-breathy); }
+.flow { color: var(--color-flow); }
+.fry { color: var(--color-fry); }
+.neutral { color: var(--color-neutral); }
+.pressed { color: var(--color-pressed); }
+.straight { color: var(--color-straight); }
+
+/* Footer Styling */
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    width: 90%;
+    max-width: 900px;
+    text-align: right;
+    color: #7f8c8d;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+.developer-name {
+    font-weight: bold;
+    color: #555;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
