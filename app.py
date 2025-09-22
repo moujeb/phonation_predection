@@ -1,6 +1,7 @@
 import os
 import tempfile
 from flask import Flask, render_template, request, jsonify
+import os
 import speech_recognition as sr
 from tensorflow.keras.models import load_model
 import numpy as np
@@ -108,6 +109,62 @@ def analyze():
         "phonation_percentages": percentages,
         "colored_text": colored_text
     })
+
+@app.route('/upload')
+def upload_page():
+    return render_template('upload.html')
+
+@app.route('/analyze_batch', methods=['POST'])
+def analyze_batch():
+    if 'files' not in request.files:
+        return jsonify({'error': 'No file part in the request'}), 400
+
+    files = request.files.getlist('files')
+    if not files:
+        return jsonify({'error': 'No selected files'}), 400
+
+    results = []
+    for file in files:
+        if file.filename == '':
+            continue
+        
+        # Save file temporarily to process it
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+            tmp_path = tmp.name
+            file.save(tmp_path)
+
+        # Process the file for analysis
+        data, samplerate = sf.read(tmp_path)
+        tmp_wav_path = tmp_path.replace(".wav","_pcm.wav")
+        sf.write(tmp_wav_path, data, samplerate, subtype="PCM_16")
+        
+        # Perform speech recognition
+        r = sr.Recognizer()
+        with sr.AudioFile(tmp_wav_path) as source:
+            audio = r.record(source)
+        try:
+            transcription = r.recognize_google(audio)
+        except sr.UnknownValueError:
+            transcription = "(Could not understand audio)"
+        except sr.RequestError:
+            transcription = "(Speech recognition service error)"
+        
+        # Perform phonation prediction
+        _, percentages = predict_phonation(tmp_wav_path)
+        
+        # Store results for this file
+        analysis_result = {
+            "name": os.path.splitext(file.filename)[0],
+            "transcription": transcription,
+            "phonation_percentages": percentages
+        }
+        results.append(analysis_result)
+        
+        # Clean up temp files
+        os.remove(tmp_path)
+        os.remove(tmp_wav_path)
+
+    return jsonify({'results': results})
 
 if __name__ == "__main__":
     app.run(debug=True)
